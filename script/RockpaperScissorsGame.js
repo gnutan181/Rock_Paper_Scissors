@@ -1,3 +1,4 @@
+
  class RockPaperScissorsGame {
             constructor() {
                 this.choices = ['rock', 'paper', 'scissors'];
@@ -17,23 +18,16 @@
             }
 
             loadScores() {
-             
+           
                 const savedScores = localStorage.getItem('rps-scores');
                 return savedScores ? JSON.parse(savedScores) : { player: 0, computer: 0 };
-                
-                // For Claude.ai artifact (in-memory storage):
-                // if (!window.gameScores) {
-                //     window.gameScores = { player: 0, computer: 0 };
-                // }
-                // return { ...window.gameScores };
+            
             }
 
             saveScores() {
-                // In actual deployment, replace with localStorage:
+          
                 localStorage.setItem('rps-scores', JSON.stringify(this.scores));
-                
-                // For Claude.ai artifact (in-memory storage):
-                // window.gameScores = { ...this.scores };
+      
             }
 
             getRandomChoice() {
@@ -95,7 +89,7 @@
             }
 
             checkGameWinner() {
-                // Remove automatic game ending - let player decide when to stop
+        
                 return null;
             }
 

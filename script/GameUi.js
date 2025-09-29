@@ -1,4 +1,4 @@
-  class GameUI {
+    class GameUI {
             constructor(game) {
                 this.game = game;
                 this.elements = {
@@ -51,7 +51,7 @@
                         break;
                     case 'result':
                         this.elements.resultState.classList.remove('hidden');
-                      
+                        // NEXT button visibility is controlled in displayRoundResult
                         break;
                     case 'victory':
                         this.elements.victoryState.classList.remove('hidden');
@@ -74,18 +74,18 @@
                 this.elements.computerChoiceImg.alt = computerChoice;
                 this.elements.computerChoiceDisplay.style.borderColor = this.game.choiceColors[computerChoice];
                 
-       
+                // Show winner glow and update text
                 this.elements.playerGlow.classList.add('hidden');
                 this.elements.computerGlow.classList.add('hidden');
                 
-        
+               
                 this.elements.nextBtn.classList.add('hidden');
                 
                 switch(winner) {
                     case 'player':
                         this.elements.resultText.textContent = 'YOU WIN';
                         this.elements.resultSubtext.textContent = 'AGAINST PC';
-                      
+                     
                         setTimeout(() => {
                             this.elements.playerGlow.classList.remove('hidden');
                             this.elements.nextBtn.classList.remove('hidden');
@@ -94,7 +94,7 @@
                     case 'computer':
                         this.elements.resultText.textContent = 'YOU LOST';
                         this.elements.resultSubtext.textContent = 'AGAINST PC';
-                   
+                       
                         setTimeout(() => {
                             this.elements.computerGlow.classList.remove('hidden');
                         }, 500);

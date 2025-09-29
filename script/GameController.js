@@ -1,108 +1,82 @@
- class RockPaperScissorsGame {
+  class GameController {
             constructor() {
-                this.choices = ['rock', 'paper', 'scissors'];
-                this.scores = this.loadScores();
-                this.gameHistory = [];
-                this.winningScore = 15;
-                this.choiceIcons = {
-                    rock: './assets/fist.png',
-                    paper: './assets/paper.png',
-                    scissors: './assets/scissor.png'
-                };
-                this.choiceColors = {
-                    rock: '#0074B6',
-                    paper: '#FFA943',
-                    scissors: '#BD00FF'
-                };
+                this.game = new RockPaperScissorsGame();
+                this.ui = new GameUI(this.game);
+                this.initializeGame();
             }
 
-            loadScores() {
-           
-                const savedScores = localStorage.getItem('rps-scores');
-                return savedScores ? JSON.parse(savedScores) : { player: 0, computer: 0 };
-            
+            initializeGame() {
+                this.bindEvents();
+                this.ui.updateScores();
             }
 
-            saveScores() {
-          
-                localStorage.setItem('rps-scores', JSON.stringify(this.scores));
-      
-            }
+            bindEvents() {
+                // Choice selection
+                this.ui.elements.choiceCircles.forEach(circle => {
+                    circle.addEventListener('click', (e) => {
+                        const choice = e.currentTarget.dataset.choice;
+                        if (choice && this.ui.currentState === 'initial') {
+                            this.playRound(choice);
+                        }
+                    });
+                });
 
-            getRandomChoice() {
-                const randomIndex = Math.floor(Math.random() * this.choices.length);
-                return this.choices[randomIndex];
-            }
+                // Play again buttons
+                this.ui.elements.playAgainBtn.addEventListener('click', () => {
+                    this.ui.showState('initial');
+                });
 
-            validateChoice(choice) {
-                return this.choices.includes(choice);
-            }
+                this.ui.elements.victoryPlayAgain.addEventListener('click', () => {
+                 
+                    this.ui.elements.headerContent
+                    this.ui.showState('initial');
+                    console.log(this.ui.elements.headerContent)
+                });
 
-            determineWinner(playerChoice, computerChoice) {
-                if (!this.validateChoice(playerChoice) || !this.validateChoice(computerChoice)) {
-                    throw new Error('Invalid choice provided');
-                }
+                // Rules modal
+                this.ui.elements.rulesBtn.addEventListener('click', () => {
+                    this.ui.showRules();
+                });
 
-                if (playerChoice === computerChoice) {
-                    return 'tie';
-                }
+                this.ui.elements.closeRules.addEventListener('click', () => {
+                    this.ui.hideRules();
+                });
 
-                const winConditions = {
-                    rock: 'scissors',
-                    paper: 'rock',
-                    scissors: 'paper'
-                };
+              
+                this.ui.elements.nextBtn.addEventListener('click', () => {
+                    console.log(this.ui.elements.headerContent)
+                  this.ui.elements.headerContent.classList.add('hidden');
+                    this.ui.showVictoryScreen();
+                });
 
-                return winConditions[playerChoice] === computerChoice ? 'player' : 'computer';
+                
+                this.ui.elements.rulesModal.addEventListener('click', (e) => {
+                    if (e.target === this.ui.elements.rulesModal) {
+                        this.ui.hideRules();
+                    }
+                });
+
+               
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        this.ui.hideRules();
+                    }
+                });
             }
 
             playRound(playerChoice) {
                 try {
-                    if (!this.validateChoice(playerChoice)) {
-                        throw new Error('Invalid player choice');
-                    }
-
-                    const computerChoice = this.getRandomChoice();
-                    const winner = this.determineWinner(playerChoice, computerChoice);
-
-                    const roundResult = {
-                        playerChoice,
-                        computerChoice,
-                        winner,
-                        timestamp: new Date().toISOString()
-                    };
-
-                    this.gameHistory.push(roundResult);
-
-                    if (winner === 'player') {
-                        this.scores.player++;
-                    } else if (winner === 'computer') {
-                        this.scores.computer++;
-                    }
-
-                    this.saveScores();
-                    return roundResult;
+                    const result = this.game.playRound(playerChoice);
+                    this.ui.updateScores();
+                    this.ui.displayRoundResult(result);
                 } catch (error) {
-                    throw new Error(`Game error: ${error.message}`);
+                    console.error('Game error:', error);
                 }
             }
 
-            checkGameWinner() {
-        
-                return null;
-            }
-
             resetGame() {
-                this.scores = { player: 0, computer: 0 };
-                this.gameHistory = [];
-                this.saveScores();
-            }
-
-            getGameStats() {
-                return {
-                    scores: { ...this.scores },
-                    totalGames: this.gameHistory.length,
-                    history: [...this.gameHistory]
-                };
+                this.game.resetGame();
+                this.ui.resetToInitialState();
             }
         }
+
