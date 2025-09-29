@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+     <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+    
+    <div class="game-container">
+        <!-- Header Section -->
+        <header class="game-header">
+            <div class="header-content" id="header-content">
+                <div class="game-title">
+                    <h1>ROCK<br>PAPER<br>SCISSORS</h1>
+                </div>
+                <div class="score-section">
+                    <div class="score-card">
+                        <div class="score-label">COMPUTER<br>SCORE</div>
+                        <div class="score-value" id="computer-score">0</div>
+                    </div>
+                    <div class="score-card">
+                        <div class="score-label">YOUR<br>SCORE</div>
+                        <div class="score-value" id="player-score">0</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-main">
+            <!-- Initial Game State -->
+            <div class="game-state" id="initial-state">
+                <div class="choices-triangle">
+                    <!-- Connecting Lines -->
+                    <div class="connecting-line line-1"></div>
+                    <div class="connecting-line line-2"></div>
+                    <div class="connecting-line line-3"></div>
+                    
+                    <div class="choice-circle blue-border" data-choice="rock">
+                        <div class="choice-icon">
+                            <img src='./assets/fist.png' alt="fist"/>
+                        </div>
+                    </div>
+                    <div class="choice-circle purple-border" data-choice="scissors">
+                        <div class="choice-icon">
+                            <img src='./assets/scissor.png' alt="Victory"/>
+                        </div>
+                    </div>
+                    <div class="choice-circle orange-border" data-choice="paper">
+                        <div class="choice-icon">
+                            <img src='./assets/paper.png' alt="hand"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Result State -->
+            <div class="game-state hidden" id="result-state">
+                <div class="result-layout">
+                    <div class="player-choice-area">
+                        
+                        <div class="choice-label">YOU PICKED</div>
+                        <div class="choice-circle" id="player-choice-display">
+                            <div class="choice-icon">
+                                <img src="" alt="" id="player-choice-img"/>
+                            </div>
+                        </div>
+                        <div class="winner-glow hidden" id="player-glow"></div>
+                    </div>
+                    
+                    <div class="result-center">
+                        <div class="result-text" id="result-text">YOU WIN</div>
+                        <div class="result-subtext" id="result-subtext">AGAINST PC</div>
+                        <button class="play-again-btn" id="play-again-btn">PLAY AGAIN</button>
+                    </div>
+                    
+                    <div class="computer-choice-area">
+                        <div class="choice-label">PC PICKED</div>
+                        <div class="choice-circle" id="computer-choice-display">
+                            <div class="choice-icon">
+                                <img src="" alt="" id="computer-choice-img"/>
+                            </div>
+                        </div>
+                        <div class="winner-glow hidden" id="computer-glow"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Victory State -->
+            <div class="game-state hidden" id="victory-state">
+                <div class="victory-content">
+                    <div class="trophy-stars">
+                        <div class="star star-1"><img width="68px" height="68px"  src="./assets/Star.png" /></div>
+                        <div class="star star-2"><img width="103px" height="103px"  src="./assets/Star.png" /></div>
+                        <div class="star star-3"><img width="115px" height="115px"  src="./assets/Star.png" /></div>
+                        <div class="star star-4"><img width="32px" height="32px"  src="./assets/Star.png" /></div>
+                        <div class="star star-5"><img width="32px" height="32px"  src="./assets/Star.png" /></div>
+                        <div class="star star-6"><img width="130px" height="130px"  src="./assets/Star.png" /></div>
+                        <div class="star star-7"><img width="32px" height="32px"  src="./assets/Star.png" /></div>
+                         <div class="star star-8"><img width="32px" height="32px"  src="./assets/Star.png" /></div>
+
+                        <div class="trophy">
+                            <img src="./assets/Vector.png" />
+                        </div>
+                    </div>
+                    <h2 class="victory-title">HURRAY!!</h2>
+                    <p class="victory-subtitle">YOU WON THE GAME</p>
+                    <button class="play-again-btn" id="victory-play-again">PLAY AGAIN</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Rules Button -->
+        <button class="rules-btn" id="rules-btn">RULES</button>
+        <button class="next-btn hidden" id="next-btn">NEXT</button>
+
+        <!-- Rules Modal -->
+        <div class="rules-modal hidden" id="rules-modal">
+            <div class="rules-content">
+                <!-- <span class="btn-outer"> -->
+
+                    <button class="close-btn" id="close-rules">✕</button>
+                <!-- </span> -->
+                <h3 class="rules-title">Game Rules</h3>
+                <div class="rules-list">
+                    <div class="rule-item">
+                        <span class="rule-icon">
+
+                        </span>
+                        <span class="rule-text">Rock beats scissors, scissors beat paper, and paper beats rock.</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon"></span>
+                        <span class="rule-text">Agree ahead of time whether you'll count off "rock, paper, scissors, shoot" or just "rock, paper, scissors."</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon"></span>
+                        <span class="rule-text">Use rock, paper, scissors to settle minor decisions or simply play to pass the time</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon"></span>
+                        <span class="rule-text">If both players lay down the same hand, each player lays down another hand</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  
+
+   
+</body>
+</html>
