@@ -28,9 +28,10 @@
 
                 this.ui.elements.victoryPlayAgain.addEventListener('click', () => {
                  
-                    this.ui.elements.headerContent
-                    this.ui.showState('initial');
-                    console.log(this.ui.elements.headerContent)
+ this.ui.elements.headerContent.classList.remove('hidden');
+                     this.ui.showState('initial');
+                    // console.log(this.ui.elements.headerContent)
+
                 });
 
                 // Rules modal
@@ -44,7 +45,7 @@
 
               
                 this.ui.elements.nextBtn.addEventListener('click', () => {
-                    console.log(this.ui.elements.headerContent)
+                    // console.log(this.ui.elements.headerContent)
                   this.ui.elements.headerContent.classList.add('hidden');
                     this.ui.showVictoryScreen();
                 });
